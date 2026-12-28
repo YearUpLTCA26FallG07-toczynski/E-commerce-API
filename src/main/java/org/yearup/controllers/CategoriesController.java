@@ -54,16 +54,9 @@ public class CategoriesController
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public Category updateCategory(@PathVariable int id, @RequestBody Category category)
-    {
-        return categoryService.update(id, category);
-    }
-
-    @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Void> deleteCategory(@PathVariable int id)
-    {
-        categoryService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
-}
+    public ResponseEntity<Category> updateCategory(
+            @PathVariable int id,
+            @RequestBody Category category) {
+        Category updatedCategory = categoryService.update(id, category);
+        return ResponseEntity.ok(updatedCategory);
+    }}
