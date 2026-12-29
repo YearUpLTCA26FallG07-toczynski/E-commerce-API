@@ -4,6 +4,9 @@ package org.yearup.service;
 import org.springframework.stereotype.Service;
 import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.util.List;
 
@@ -50,5 +53,8 @@ public class CategoryService
     public List<Category> getAll()
     {
         return categoryRepository.findAll();
+    }
+
+    public void delete(int id) {
     }
 }

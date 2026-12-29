@@ -26,6 +26,14 @@ public class CategoriesController
         this.productService = productService;
     }
 
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> deleteCategory(@PathVariable int id)
+    {
+        categoryService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping
     public List<Category> getAll()
     {
