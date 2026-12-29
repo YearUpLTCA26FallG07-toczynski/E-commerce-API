@@ -34,13 +34,17 @@ public class CategoryService
 
     public Category update(int categoryId, Category category)
     {
-        category.setCategoryId(categoryId);
-        return categoryRepository.save(category);
-    }
+        Category existingCategory = categoryRepository.findById(categoryId).orElse(null);
 
-    public void delete(int categoryId)
-    {
-        categoryRepository.deleteById(categoryId);
+        if (existingCategory == null)
+        {
+            return null;
+        }
+
+        existingCategory.setName(category.getName());
+        existingCategory.setDescription(category.getDescription());
+
+        return categoryRepository.save(existingCategory);
     }
 
     public List<Category> getAll()
